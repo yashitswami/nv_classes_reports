@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mishti Chauhan — Mole Concept Performance Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f1e8;
+    --bg-paper: #fbf8f1;
+    --ink: #1a1815;
+    --ink-soft: #4a443a;
+    --rule: #1a1815;
+    --accent: #c8401e;
+    --accent-soft: #e8a07a;
+    --gold: #b8893a;
+    --blue: #3a5a78;
+    --green: #4a6b3a;
+    --primary: #4a6b3a;
+    --shadow: rgba(26, 24, 21, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Instrument Sans', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-image:
+      radial-gradient(ellipse at 15% 0%, #4a6b3a0a, transparent 50%),
+      radial-gradient(ellipse at 85% 100%, #4a6b3a0a, transparent 50%);
+    background-attachment: fixed;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 60px 40px; }
+
+  /* MASTHEAD */
+  .masthead {
+    border-bottom: 3px double var(--rule);
+    padding-bottom: 36px;
+    margin-bottom: 56px;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .eyebrow .dot {
+    display: inline-block; width: 6px; height: 6px; background: var(--primary);
+    border-radius: 50%; margin: 0 8px; vertical-align: middle;
+  }
+  .name-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .name-block h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(44px, 6.5vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    font-variation-settings: "opsz" 144;
+  }
+  .name-block .school {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin-top: 14px;
+  }
+  .name-block .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 16px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .name-block .meta strong { color: var(--ink); }
+
+  .score-block {
+    text-align: right;
+    border-left: 1px solid var(--rule);
+    padding-left: 32px;
+    flex-shrink: 0;
+  }
+  .score-block .big {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(80px, 11vw, 140px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--primary);
+    font-variation-settings: "opsz" 144;
+  }
+  .score-block .big .denom {
+    font-size: 0.45em;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .score-block .pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .score-block .rank-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    background: var(--ink);
+    color: var(--bg-paper);
+    margin-top: 12px;
+  }
+
+  .headline-area {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
+  .headline-area h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(26px, 3.5vw, 38px);
+    line-height: 1.15;
+    color: var(--ink);
+    max-width: 800px;
+  }
+  .headline-area p {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-top: 12px;
+    max-width: 720px;
+    font-weight: 300;
+  }
+
+  /* SECTION HEADER */
+  .section { margin: 72px 0; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-label::before {
+    content: ""; display: inline-block; width: 32px; height: 1px; background: var(--primary);
+  }
+  .section h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3.5vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-bottom: 18px;
+    max-width: 760px;
+  }
+  .section .lede {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 700px;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  /* CHARTS */
+  .chart-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--rule);
+    padding: 30px;
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+  .chart-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 21px;
+    margin-bottom: 4px;
+  }
+  .chart-sub {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .chart-wrap { position: relative; height: 340px; }
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* QUESTION-WISE BREAKDOWN */
+  .q-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .q-row:last-child { border-bottom: none; }
+  .q-meta {
+    border-left: 3px solid var(--primary);
+    padding-left: 14px;
+  }
+  .q-row.q-partial .q-meta { border-left-color: var(--gold); }
+  .q-row.q-weak .q-meta { border-left-color: var(--accent); }
+  .q-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .q-mark {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1;
+  }
+  .q-row.q-perfect .q-mark { color: var(--green); }
+  .q-row.q-partial .q-mark { color: var(--gold); }
+  .q-row.q-weak .q-mark { color: var(--accent); }
+  .q-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .q-note {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .qwise-container {
+    background: var(--bg-paper);
+    border: 1px solid var(--rule);
+    padding: 12px 32px;
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+
+  /* STRENGTHS / AREAS */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .sa-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--rule);
+    padding: 32px;
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+  .sa-card h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sa-card.strength h4 { color: var(--green); border-bottom-color: var(--green); }
+  .sa-card.area h4 { color: var(--accent); border-bottom-color: var(--accent); }
+  .sa-card ul { list-style: none; }
+  .sa-card li {
+    padding-left: 22px;
+    position: relative;
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .sa-card li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+  }
+  .sa-card.strength li::before { color: var(--green); }
+  .sa-card.area li::before { color: var(--accent); }
+  .sa-card li strong { color: var(--accent); }
+
+  /* NEXT STEPS */
+  .steps {
+    border-top: 1px solid var(--rule);
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.1;
+    color: var(--primary);
+    letter-spacing: 0.01em;
+  }
+  .step-body {
+    font-size: 15.5px;
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+  .step-why {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .step-why strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-right: 6px;
+  }
+
+  /* VERDICT BLOCK */
+  .verdict-block {
+    margin: 60px 0;
+    padding: 48px 56px;
+    border-top: 3px solid var(--primary);
+    border-bottom: 3px solid var(--primary);
+    background: var(--bg-paper);
+    position: relative;
+  }
+  .verdict-block::before {
+    content: "VERDICT";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--primary);
+    position: absolute;
+    top: -8px;
+    left: 32px;
+    background: var(--bg);
+    padding: 0 12px;
+  }
+  .verdict-block p {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    line-height: 1.5;
+    font-weight: 300;
+    color: var(--ink);
+    max-width: 880px;
+  }
+  .verdict-block p em { font-style: italic; }
+
+  /* READINESS BADGE */
+  .readiness {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .readiness::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  /* FOOTER */
+  footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 3px double var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .rule { color: var(--primary); font-weight: 600; }
+
+  /* MOBILE */
+  @media (max-width: 820px) {
+    .container { padding: 40px 22px; }
+    .name-line { flex-direction: column; align-items: flex-start; }
+    .score-block {
+      border-left: none;
+      padding-left: 0;
+      border-top: 1px solid var(--rule);
+      padding-top: 24px;
+      margin-top: 24px;
+      text-align: left;
+      width: 100%;
+    }
+    .chart-row { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .q-row { grid-template-columns: 1fr; gap: 12px; }
+    .step { grid-template-columns: 1fr; gap: 12px; }
+    .verdict-block { padding: 36px 24px; }
+    .verdict-block p { font-size: 18px; }
+    .qwise-container { padding: 0 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>NV CLASSES <span class="dot"></span> INDIVIDUAL PERFORMANCE REPORT</span>
+      <span>RANK 04 OF 04 <span class="dot"></span> SOLID</span>
+    </div>
+
+    <div class="name-line">
+      <div class="name-block">
+        <h1>Mishti Chauhan</h1>
+        <div class="school">Chrysalis High Varthur</div>
+        <div class="meta">
+          <span>STREAM <strong>Engineering (JEE)</strong></span>
+          <span>BOARD <strong>ICSE</strong></span>
+          <span>MODULE <strong>Mole Concept</strong></span>
+        </div>
+      </div>
+      <div class="score-block">
+        <div class="big">18.5<span class="denom">/20</span></div>
+        <div class="pct">93% &middot; 93/100</div>
+        <div class="rank-tag">CONCEPTUAL DEPTH, CARELESS SLIPS</div>
+      </div>
+    </div>
+
+    <div class="headline-area">
+      <h2>The most original thinker in the cohort.</h2>
+      <p>Derives from first principles when others execute mechanically — then loses marks to two avoidable slips.</p>
+      <div class="readiness">Conceptually JEE-Ready, Execution Inconsistent</div>
+    </div>
+  </header>
+
+  <!-- CHARTS -->
+  <section class="section">
+    <div class="section-label">01 / The numbers</div>
+    <h3>How Mishti performed, visually.</h3>
+    <p class="lede">Two views of the same data: marks earned per question on the left, and a six-axis JEE skill profile on the right.</p>
+
+    <div class="chart-row">
+      <div class="chart-card">
+        <div class="chart-title">Question-wise Marks</div>
+        <div class="chart-sub">Scored vs maximum, per question.</div>
+        <div class="chart-wrap">
+          <canvas id="qwiseChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">JEE Skill Profile</div>
+        <div class="chart-sub">Six core competencies, scaled to 5.</div>
+        <div class="chart-wrap">
+          <canvas id="radarChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-top: 24px;">
+      <div class="chart-title">Cohort Position</div>
+      <div class="chart-sub">Mishti's score in context of the four-student cohort.</div>
+      <div class="chart-wrap" style="height: 220px;">
+        <canvas id="cohortChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTION-WISE -->
+  <section class="section">
+    <div class="section-label">02 / The line-by-line read</div>
+    <h3>A close reading of every answer.</h3>
+    <p class="lede">For each question on the paper: marks earned, and a specific note on what was done well or where points were lost.</p>
+
+    <div class="qwise-container">
+      
+        <div class="q-row q-partial">
+          <div class="q-meta">
+            <div class="q-code">Q1</div>
+            <div class="q-mark">4/5</div>
+          </div>
+          <div class="q-body">
+            <div class="q-name">Hypothetical Avogadro Number</div>
+            <p class="q-note">EXCEPTIONAL setup — only student to derive from first principles. Labelled 'REAL:' and 'IDEAL:' sections; used hydrogen as reference; verified the real-world Avogadro number (6.02 × 10²³ × 1.67 × 10⁻²⁴ ≈ 1g); then applied the same logic to the hypothetical case. ARITHMETIC SLIP at the end: final answer written as 0.75191 × 10⁻²⁰ — the exponent sign should be positive (10²⁰), not negative. Setup was graduate-level; execution slipped on the last line.</p>
+          </div>
+        </div>
+        
+        <div class="q-row q-weak">
+          <div class="q-meta">
+            <div class="q-code">Q2</div>
+            <div class="q-mark">2.5/3.5</div>
+          </div>
+          <div class="q-body">
+            <div class="q-name">Limiting Reactant (N₂ + H₂)</div>
+            <p class="q-note">CRITICAL ARITHMETIC ERROR: Wrote 28g N₂ = 28/24 = 1.5 (approx) mol. The molar mass of N₂ is 28, not 24. This was a careless lookup — N₂ doesn't appear on the standard periodic table at 24. Despite the wrong moles, conclusion (H₂ in excess) is correct because 6 mol H₂ >> any reasonable mol of N₂. Examiner penalised the arithmetic, accepted the conclusion.</p>
+          </div>
+        </div>
+        
+        <div class="q-row q-perfect">
+          <div class="q-meta">
+            <div class="q-code">Q3 Bal.</div>
+            <div class="q-mark">1/1</div>
+          </div>
+          <div class="q-body">
+            <div class="q-name">Balanced Equation</div>
+            <p class="q-note">C₂H₄ + 3O₂ → 2CO₂ + 2H₂O — balanced correctly, written as a clean separate step.</p>
+          </div>
+        </div>
+        
+        <div class="q-row q-perfect">
+          <div class="q-meta">
+            <div class="q-code">Q3a</div>
+            <div class="q-mark">4/4</div>
+          </div>
+          <div class="q-body">
+            <div class="q-name">Limiting Reactant Identification</div>
+            <p class="q-note">140g C₂H₄ = 5 mol; 320g O₂ = 10 mol. Hypothetical scenario: 'if we used 10/3 moles of O₂ although, the reaction would look like...' then scaled up to check. Concluded ethane is in excess, O₂ finishes. Excellent reasoning chain.</p>
+          </div>
+        </div>
+        
+        <div class="q-row q-perfect">
+          <div class="q-meta">
+            <div class="q-code">Q3b</div>
+            <div class="q-mark">3/3</div>
+          </div>
+          <div class="q-body">
+            <div class="q-name">Remaining C₂H₄ Mass</div>
+            <p class="q-note">Used 5 − 10/3 = 5/3 mol of C₂H₄ remaining (though wrote it as '5 − 3.3' = 1.7 mol). Computed 1.7 × 28 = 47.6g. Small rounding error but final answer accepted.</p>
+          </div>
+        </div>
+        
+        <div class="q-row q-perfect">
+          <div class="q-meta">
+            <div class="q-code">Q3c</div>
+            <div class="q-mark">4/4</div>
+          </div>
+          <div class="q-body">
+            <div class="q-name">Mass of CO₂ and H₂O Produced</div>
+            <p class="q-note">Used n = mass/M⁰ correctly. 6.6 × 44 = 290.4g CO₂; 6.6 × 18 = 118.8g H₂O. Clean working, clear formula application.</p>
+          </div>
+        </div>
+        
+    </div>
+  </section>
+
+  <!-- STRENGTHS & AREAS -->
+  <section class="section">
+    <div class="section-label">03 / Strengths &amp; gaps</div>
+    <h3>What's working, what's not.</h3>
+    <p class="lede">Honest assessment based purely on what the answer sheet reveals — both the habits worth keeping and the ones worth fixing.</p>
+
+    <div class="two-col">
+      <div class="sa-card strength">
+        <h4>+ Strengths</h4>
+        <ul><li>THE ONLY STUDENT who attempted a first-principles derivation in Q1 — explicitly framed Avogadro's number as 'the number of H atoms that give 1g total mass,' verified the real-world value, then applied the analogy to the hypothetical case. This is graduate-level scientific thinking for Class 10.</li><li>Strongest WRITTEN EXPLANATIONS in the group — full sentences, complete reasoning, labelled 'REAL:' and 'IDEAL:' sections in Q1.</li><li>Final product masses in Q3c (290.4g CO₂, 118.8g H₂O) computed correctly using the n = g/M⁰ formula.</li><li>Comfortable explaining her reasoning in prose, not just numbers — a strong predictor of long-term success in chemistry.</li><li>Layout is exceptionally clean and methodical.</li></ul>
+      </div>
+      <div class="sa-card area">
+        <h4>— Areas to sharpen</h4>
+        <ul><li>Q1 ARITHMETIC MISS: Set up the problem beautifully but the final answer is 0.75191 × 10⁻²⁰ — the exponent sign is WRONG. It should be 0.75 × 10²⁰ (i.e. 7.5 × 10¹⁹). This is a single-character slip that betrays a hurried final line. Cost her 1 mark.</li><li>Q2 CRITICAL ERROR: Used 28/24 instead of 28/28 for moles of N₂. This is a careless mass-number lookup; N₂ molar mass is 28, not 24. Cost her 1 mark despite a correct conclusion.</li><li>Used 10/3 ≈ 3.3 in Q3 and rounded products to 6.6 mol — fine arithmetic but JEE expects exact fractions wherever possible.</li><li>Q3a is somewhat over-explained — needs to balance depth with brevity in timed papers.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT STEPS -->
+  <section class="section">
+    <div class="section-label">04 / Plan of action</div>
+    <h3>What to do next.</h3>
+    <p class="lede">Specific, prioritised steps for the next 8–12 weeks. Each item names the habit, explains the action, and states why it matters for JEE.</p>
+
+    <div class="steps">
+        <div class="step">
+          <div class="step-num">READ-BACK HABIT</div>
+          <div class="step-content">
+            <p class="step-body">Before moving to the next step, READ the line just written. Both of her errors (28/24 and 10⁻²⁰) would have been caught by a 3-second reread.</p>
+            <p class="step-why"><strong>Why:</strong> Single highest-impact habit she can build this year.</p>
+          </div>
+        </div>
+        
+        <div class="step">
+          <div class="step-num">ATOMIC MASS RECALL</div>
+          <div class="step-content">
+            <p class="step-body">Memorise to instant recall: H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, Ca=40, Fe=56. Drill until she can rattle them off in 10 seconds.</p>
+            <p class="step-why"><strong>Why:</strong> Would have prevented the 28/24 slip on N₂ (she confused N with Mg).</p>
+          </div>
+        </div>
+        
+        <div class="step">
+          <div class="step-num">BREVITY DRILLS</div>
+          <div class="step-content">
+            <p class="step-body">Practice 'minimum sufficient explanation' — write the same Q3a answer in 30% fewer words. Conceptual depth need not mean verbose.</p>
+            <p class="step-why"><strong>Why:</strong> Saves time in JEE Mains, leaves room for more questions.</p>
+          </div>
+        </div>
+        
+        <div class="step">
+          <div class="step-num">CONCEPTUAL STRETCH</div>
+          <div class="step-content">
+            <p class="step-body">Her first-principles approach to Q1 is rare and valuable. Push her into chemistry olympiad-style problems where derivation matters more than execution.</p>
+            <p class="step-why"><strong>Why:</strong> Plays to her real strength.</p>
+          </div>
+        </div>
+        </div>
+  </section>
+
+  <!-- VERDICT -->
+  <div class="verdict-block">
+    <p>The most conceptually mature writer in the cohort — but lost 1.5 marks to two careless slips that an examiner has no choice but to penalise. Mishti's understanding outpaces her exam vigilance. A diet of timed past-paper questions with strict 'no rounding until the last step' rule, plus a read-back-before-move-on habit, should close the gap quickly. Her ceiling is the highest in this group; her current floor is the lowest.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>NV Classes <span class="rule">/</span> Individual Performance Report</span>
+    <span>Mishti Chauhan &middot; Mole Concept Module</span>
+    <span class="rule">— END OF REPORT —</span>
+  </footer>
+
+</div>
+
+<script>
+  const ink = '#1a1815';
+  const inkSoft = '#4a443a';
+  const primary = '#4a6b3a';
+  const accent = '#c8401e';
+  const gold = '#b8893a';
+  const green = '#4a6b3a';
+  const blue = '#3a5a78';
+  const bgPaper = '#fbf8f1';
+
+  Chart.defaults.font.family = "'Instrument Sans', sans-serif";
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = ink;
+
+  // 1) Q-WISE — grouped bar (scored vs max)
+  new Chart(document.getElementById('qwiseChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Q1 (5)', 'Q2 (3.5)', 'Q3 Bal (1)', 'Q3a (4)', 'Q3b (3)', 'Q3c (3)'],
+      datasets: [
+        {
+          label: 'Scored',
+          data: [4, 2.5, 1, 4, 3, 4],
+          backgroundColor: primary,
+          borderColor: ink, borderWidth: 1,
+        },
+        {
+          label: 'Maximum',
+          data: [5, 3.5, 1, 4, 3, 3],
+          backgroundColor: 'rgba(26,24,21,0.12)',
+          borderColor: ink, borderWidth: 1,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { font: { family: "'JetBrains Mono', monospace", size: 11 }, boxWidth: 14, boxHeight: 14 }
+        },
+        tooltip: {
+          backgroundColor: ink,
+          titleFont: { family: "'JetBrains Mono', monospace", size: 11 },
+          bodyFont: { family: "'Instrument Sans'", size: 12 },
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { font: { family: "'JetBrains Mono', monospace", size: 10 } }
+        },
+        y: {
+          beginAtZero: true,
+          grid: { color: 'rgba(26,24,21,0.08)' },
+          ticks: { font: { family: "'JetBrains Mono', monospace", size: 11 }, stepSize: 1 }
+        }
+      }
+    }
+  });
+
+  // 2) RADAR
+  new Chart(document.getElementById('radarChart'), {
+    type: 'radar',
+    data: {
+      labels: ['Conceptual Understanding', 'Arithmetic Accuracy', 'Equation Balancing', 'Limiting Reactant Logic', 'Presentation & Clarity', 'Notation & Formulas'],
+      datasets: [{
+        label: 'Mishti',
+        data: [5, 3.5, 5, 4.5, 4.5, 4.5],
+        borderColor: primary,
+        backgroundColor: primary + '26',
+        borderWidth: 2,
+        pointBackgroundColor: primary,
+        pointRadius: 5,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: ink,
+          titleFont: { family: "'JetBrains Mono', monospace", size: 11 },
+          bodyFont: { family: "'Instrument Sans'", size: 12 },
+          callbacks: { label: (ctx) => ctx.parsed.r + ' / 5' }
+        }
+      },
+      scales: {
+        r: {
+          min: 0, max: 5,
+          ticks: { stepSize: 1, backdropColor: 'transparent', color: inkSoft, font: { size: 9 } },
+          grid: { color: 'rgba(26,24,21,0.12)' },
+          angleLines: { color: 'rgba(26,24,21,0.15)' },
+          pointLabels: {
+            font: { family: "'Fraunces', serif", size: 11, weight: '500' },
+            color: ink
+          }
+        }
+      }
+    }
+  });
+
+  // 3) COHORT — horizontal bars
+  const cohortNames = ['Tanya', 'Yash', 'Bhavitavya', 'Mishti'];
+  const cohortScores = [20, 19.5, 19, 18.5];
+  const currentName = 'Mishti';
+  new Chart(document.getElementById('cohortChart'), {
+    type: 'bar',
+    data: {
+      labels: cohortNames,
+      datasets: [{
+        label: 'Score / 20',
+        data: cohortScores,
+        backgroundColor: cohortNames.map(n => n === currentName ? primary : 'rgba(26,24,21,0.15)'),
+        borderColor: ink, borderWidth: 1,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: ink,
+          callbacks: { label: (ctx) => ctx.parsed.x + ' / 20' }
+        }
+      },
+      scales: {
+        x: {
+          min: 17, max: 20,
+          grid: { color: 'rgba(26,24,21,0.08)' },
+          ticks: { font: { family: "'JetBrains Mono', monospace", size: 11 } }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { font: { family: "'Fraunces', serif", size: 14 } }
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>
